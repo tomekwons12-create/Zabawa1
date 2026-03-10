@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lewa Bukmacherka</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --o:#FF6200; --o2:#E55A00; --o3:#FF8033; --oL:#FFF0E6; --oM:#FFD5B5;
+  --g:#003580; --g2:#002060; --g3:#004DAA; --gL:#E8EFF8; --gM:#C0D0E8;
+  --bg:#F2F5FA; --t:#1A2840; --t2:#2E4060; --t3:#546888; --t4:#8098B8;
+  --up:#00843D; --upL:#E6F5ED; --dn:#C0001A; --dnL:#FAE6E9;
+  --f:'Syne',sans-serif; --fm:'JetBrains Mono',monospace;
+  --sh:0 2px 12px rgba(0,35,120,.10); --sh2:0 4px 24px rgba(0,35,120,.14);
+  --border:rgba(0,53,128,.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:var(--f);color:var(--t);background:var(--bg);min-height:100vh;overflow-x:hidden;padding-bottom:76px;}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 600px 400px at 10% 0%,rgba(0,80,200,.06),transparent),radial-gradient(ellipse 500px 400px at 90% 10%,rgba(255,98,0,.05),transparent),linear-gradient(175deg,#FAFCFF 0%,#F0F5FC 60%,#EEF3FA 100%);}
+
+/* STRIPE */
+.stripe{height:4px;background:linear-gradient(90deg,var(--g2),var(--g),var(--o),var(--o3));position:relative;overflow:hidden;}
+.stripe::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:sheen 3s ease-in-out infinite;}
+@keyframes sheen{to{left:130%;}}
+
+/* HEADER */
+.hdr{background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(248,252,255,.96));border-bottom:1.5px solid var(--border);box-shadow:var(--sh2);position:sticky;top:0;z-index:500;}
+.hdr-main{display:flex;align-items:center;padding:0 16px;height:56px;gap:10px;}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,var(--g3),var(--g),var(--g2));box-shadow:0 4px 14px rgba(0,53,128,.4),0 1px 0 rgba(255,255,255,.3) inset;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0;}
+.logo-mark::before{content:'';position:absolute;top:2px;left:3px;right:3px;height:45%;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent);border-radius:7px 7px 50% 50%;}
+.logo-mark-txt{font-size:11px;font-weight:800;color:#fff;font-family:var(--fm);position:relative;z-index:1;letter-spacing:-.5px;}
+.logo-text{display:flex;flex-direction:column;gap:0;}
+.logo-name{font-size:17px;font-weight:800;color:var(--g);letter-spacing:-.4px;line-height:1;}
+.logo-sub{font-size:8px;color:var(--t4);letter-spacing:.16em;text-transform:uppercase;font-weight:600;}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.prof-pill{display:flex;align-items:center;gap:7px;background:linear-gradient(180deg,#fff,#F5F8FF);border:1.5px solid var(--border);border-radius:20px;padding:5px 12px 5px 6px;cursor:pointer;box-shadow:var(--sh);transition:all .15s;}
+.prof-pill:active{transform:scale(.97);}
+.prof-avatar{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;}
+.prof-pname{font-size:12px;font-weight:700;color:var(--g);}
+.prof-pbal{font-size:10px;font-weight:700;color:var(--o);font-family:var(--fm);}
+
+/* BOTTOM NAV */
+.bot-nav{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(248,252,255,.99));border-top:2px solid var(--border);box-shadow:0 -4px 20px rgba(0,35,120,.10);display:flex;z-index:500;padding-bottom:env(safe-area-inset-bottom,0);}
+.bot-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 4px 7px;gap:3px;cursor:pointer;border:none;background:none;font-family:var(--f);transition:all .15s;}
+.bot-btn:active{transform:scale(.92);}
+.bot-lbl{font-size:9px;font-weight:700;color:var(--t4);text-transform:uppercase;letter-spacing:.06em;transition:color .15s;}
+.bot-lbl-ico{font-size:19px;transition:transform .2s;line-height:1;}
+.bot-btn.act .bot-lbl{color:var(--o);}
+.bot-btn.act .bot-lbl-ico{transform:scale(1.15);}
+
+/* PAGE */
+.page{padding:12px 14px;}
+.view{display:none;}
+.view.act{display:block;}
+
+/* STATS BAR */
+.stats-bar{background:linear-gradient(150deg,var(--g) 0%,var(--g2) 50%,var(--g3) 100%);border-radius:16px;padding:12px 14px;display:flex;gap:0;margin-bottom:12px;box-shadow:0 4px 18px rgba(0,35,120,.25),0 1px 0 rgba(255,255,255,.15) inset;position:relative;overflow:hidden;}
+.stats-bar::before{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent);border-radius:16px 16px 50% 50%;}
+.sb-s{flex:1;text-align:center;border-right:1px solid rgba(255,255,255,.1);position:relative;z-index:1;}
+.sb-s:last-child{border:none;}
+.sb-lbl{font-size:8px;color:rgba(255,255,255,.5);font-weight:700;text-transform:uppercase;letter-spacing:.1em;}
+.sb-val{font-size:15px;font-weight:800;color:#fff;font-family:var(--fm);margin-top:2px;}
+.sb-val.ora{color:#FFD060;}
+.sb-val.grn{color:#88FFAA;}
+
+/* EVENT CARD */
+.ev-card{background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(244,250,255,.92));border:1.5px solid var(--border);border-radius:16px;box-shadow:var(--sh);margin-bottom:10px;overflow:hidden;transition:transform .12s;}
+.ev-card:active{transform:scale(.99);}
+.ev-card.is-live{border-color:rgba(255,98,0,.38);}
+.ev-card.is-resolved{opacity:.75;}
+.ev-top{padding:11px 14px 8px;}
+.ev-meta{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+.ev-live-dot{width:6px;height:6px;border-radius:50%;background:#FF3333;box-shadow:0 0 8px #FF3333;animation:blink 1.2s infinite;flex-shrink:0;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.ev-title{font-size:14px;font-weight:800;color:var(--t);line-height:1.3;margin-bottom:2px;}
+.ev-desc{font-size:10px;color:var(--t3);line-height:1.5;margin-top:2px;}
+
+/* STATUS BADGE */
+.bdg{display:inline-block;font-size:8px;font-weight:800;letter-spacing:.08em;padding:2px 9px;border-radius:8px;border:1px solid;text-transform:uppercase;}
+.bdg-live{background:var(--oL);color:var(--o2);border-color:var(--oM);animation:blink 2s infinite;}
+.bdg-open{background:var(--upL);color:var(--up);border-color:#90D5AA;}
+.bdg-resolved{background:var(--gL);color:var(--g);border-color:var(--gM);}
+
+/* ODDS */
+.ev-odds{display:flex;gap:6px;padding:6px 13px 11px;flex-wrap:wrap;}
+.odd-btn{flex:1;min-width:0;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(242,248,255,.95));border:2px solid var(--border);border-radius:12px;padding:8px 5px;text-align:center;cursor:pointer;transition:all .16s;box-shadow:0 2px 8px rgba(0,53,128,.07);position:relative;overflow:hidden;}
+.odd-btn::before{content:'';position:absolute;top:0;left:0;right:0;height:40%;background:linear-gradient(180deg,rgba(255,255,255,.5),transparent);pointer-events:none;}
+.odd-btn:active{transform:scale(.94);}
+.odd-btn.sel{background:linear-gradient(180deg,var(--o3),var(--o),var(--o2));border-color:var(--o2);box-shadow:0 4px 16px rgba(255,98,0,.38),0 1px 0 rgba(255,255,255,.3) inset;}
+.odd-btn.sel .odd-lbl{color:rgba(255,255,255,.8);}
+.odd-btn.sel .odd-v{color:#fff;}
+.odd-btn.sel .odd-bar-fill{background:rgba(255,255,255,.4);}
+.odd-lbl{font-size:9px;color:var(--t4);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
+.odd-v{font-size:17px;font-weight:800;color:var(--g);font-family:var(--fm);line-height:1;}
+.odd-arrow{position:absolute;top:4px;right:6px;font-size:9px;}
+.odd-arrow.up{color:var(--up);}
+.odd-arrow.dn{color:var(--dn);}
+.odd-bar{height:3px;border-radius:2px;margin-top:5px;background:rgba(0,53,128,.08);overflow:hidden;}
+.odd-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--g3),var(--g));transition:width .6s ease;}
+
+@keyframes flashUp{0%{color:#00AA44;}100%{}}
+@keyframes flashDn{0%{color:#DD0022;}100%{}}
+.anim-up .odd-v{animation:flashUp .6s ease;}
+.anim-dn .odd-v{animation:flashDn .6s ease;}
+
+/* EVENT BOTTOM ROW */
+.ev-bot{display:flex;align-items:center;padding:5px 14px 9px;gap:6px;}
+.ev-pool-txt{font-size:9px;color:var(--t4);font-family:var(--fm);}
+.ev-yours{margin-left:auto;font-size:9px;font-weight:700;color:var(--o);font-family:var(--fm);}
+.ev-resolved-bar{padding:9px 14px 12px;font-size:12px;font-weight:700;color:var(--up);}
+
+/* BETSLIP FAB */
+.bs-fab{position:fixed;bottom:78px;right:14px;width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,var(--o3),var(--o),var(--o2));border:2px solid rgba(255,255,255,.3);box-shadow:0 6px 20px rgba(255,98,0,.5);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:400;transition:transform .2s;display:none;}
+.bs-fab:active{transform:scale(.91);}
+.bs-fab-ico{font-size:20px;color:#fff;font-weight:900;font-family:var(--fm);}
+.bs-badge{position:absolute;top:-3px;right:-3px;width:18px;height:18px;border-radius:50%;background:var(--g);color:#fff;font-size:10px;font-weight:800;font-family:var(--fm);display:flex;align-items:center;justify-content:center;border:2px solid #fff;}
+
+/* OPERATOR FAB */
+.op-fab{position:fixed;bottom:78px;left:14px;width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,var(--g3),var(--g),var(--g2));border:2px solid rgba(255,255,255,.2);box-shadow:0 5px 18px rgba(0,53,128,.4);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:400;}
+.op-fab:active{transform:scale(.92);}
+.op-fab-ico{font-size:18px;color:#fff;font-weight:800;font-family:var(--fm);}
+
+/* OVERLAYS & DRAWERS */
+.overlay{position:fixed;inset:0;background:rgba(0,20,60,.45);backdrop-filter:blur(4px);z-index:600;opacity:0;pointer-events:none;transition:opacity .25s;}
+.overlay.open{opacity:1;pointer-events:all;}
+
+/* BETSLIP DRAWER */
+.bs-drawer{position:fixed;bottom:-100%;left:0;right:0;background:linear-gradient(180deg,#fff,#F5F8FF);border-radius:22px 22px 0 0;border-top:2px solid var(--border);box-shadow:0 -8px 40px rgba(0,35,120,.18);z-index:601;transition:bottom .32s cubic-bezier(.22,.68,0,1.2);max-height:85vh;display:flex;flex-direction:column;}
+.bs-drawer.open{bottom:0;}
+.bs-handle{width:40px;height:4px;border-radius:2px;background:var(--gM);margin:10px auto 0;}
+.bs-hdr{padding:11px 16px 9px;border-bottom:2.5px solid var(--o);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(255,255,255,.99),rgba(248,252,255,.95));}
+.bs-title{font-size:13px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.08em;}
+.bs-close-btn{width:28px;height:28px;border-radius:50%;background:var(--dnL);border:1px solid #E8B0B8;color:var(--dn);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:var(--fm);}
+.bs-body{overflow-y:auto;flex:1;padding:11px 14px;}
+.bs-body::-webkit-scrollbar{width:3px;}
+.bs-body::-webkit-scrollbar-thumb{background:var(--gM);border-radius:2px;}
+.bs-item{background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(242,248,255,.90));border:1.5px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;position:relative;}
+.bs-item-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;}
+.bs-item-ev{font-size:11px;font-weight:700;color:var(--t2);flex:1;padding-right:24px;line-height:1.35;}
+.bs-item-odd{font-size:15px;font-weight:800;color:var(--o);font-family:var(--fm);}
+.bs-item-choice{font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;}
+.bs-rm{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--dnL);border:1px solid #E8B0B8;color:var(--dn);font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:var(--fm);}
+.bs-stake-row{display:flex;align-items:center;gap:7px;}
+.bs-stake-lbl{font-size:9px;font-weight:700;color:var(--t4);text-transform:uppercase;white-space:nowrap;}
+.bs-stake-in{flex:1;padding:7px 10px;border-radius:9px;border:1.5px solid var(--border);background:#fff;color:var(--t);font-family:var(--fm);font-size:14px;font-weight:700;text-align:right;}
+.bs-stake-in:focus{outline:none;border-color:var(--o);}
+.bs-win-txt{font-size:10px;font-weight:700;color:var(--up);text-align:right;margin-top:4px;}
+.bs-footer{padding:11px 14px 14px;border-top:1.5px solid var(--border);background:rgba(248,252,255,.95);}
+.bs-qs-row{display:flex;gap:6px;margin-bottom:9px;}
+.bs-qs{flex:1;padding:7px 4px;border-radius:9px;background:var(--gL);border:1.5px solid var(--gM);color:var(--g);font-size:11px;font-weight:800;font-family:var(--fm);cursor:pointer;text-align:center;transition:all .12s;}
+.bs-qs:active{background:var(--oL);border-color:var(--oM);color:var(--o2);}
+.bs-total-row{display:flex;justify-content:space-between;margin-bottom:10px;align-items:center;}
+.bs-total-lbl{font-size:11px;font-weight:700;color:var(--t3);}
+.bs-total-v{font-size:16px;font-weight:800;font-family:var(--fm);color:var(--g);}
+.bs-submit{width:100%;padding:14px;border-radius:14px;background:linear-gradient(180deg,var(--o3),var(--o),var(--o2));border:none;color:#fff;font-family:var(--f);font-size:14px;font-weight:800;box-shadow:0 4px 18px rgba(255,98,0,.4),0 1px 0 rgba(255,255,255,.3) inset;cursor:pointer;transition:all .15s;letter-spacing:.04em;position:relative;overflow:hidden;}
+.bs-submit::before{content:'';position:absolute;top:0;left:0;right:0;height:45%;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent);}
+.bs-submit:active{transform:scale(.97);}
+.bs-submit:disabled{opacity:.5;cursor:not-allowed;}
+.bs-empty{text-align:center;padding:30px 20px;color:var(--t4);font-size:12px;line-height:2;}
+
+/* PROFILE PANEL */
+.pp-overlay{position:fixed;inset:0;background:rgba(0,20,60,.45);backdrop-filter:blur(4px);z-index:700;opacity:0;pointer-events:none;transition:opacity .25s;}
+.pp-overlay.open{opacity:1;pointer-events:all;}
+.prof-panel{position:fixed;top:0;bottom:0;right:-100%;width:min(94vw,360px);background:linear-gradient(160deg,#FAFCFF,#F2F6FD);border-left:2px solid var(--border);box-shadow:-8px 0 40px rgba(0,35,120,.18);z-index:701;transition:right .32s cubic-bezier(.22,.68,0,1.2);display:flex;flex-direction:column;overflow:hidden;}
+.prof-panel.open{right:0;}
+.pp-hdr{background:linear-gradient(180deg,rgba(255,255,255,.99),rgba(248,252,255,.96));border-bottom:3px solid var(--o);padding:13px 16px;flex-shrink:0;}
+.pp-hdr-top{display:flex;align-items:center;gap:11px;margin-bottom:10px;}
+.pp-big-av{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.25);}
+.pp-info{flex:1;}
+.pp-pname{font-size:20px;font-weight:800;color:var(--g);line-height:1;}
+.pp-ptag{font-size:10px;color:var(--t4);margin-top:2px;}
+.pp-x{width:32px;height:32px;border-radius:50%;background:var(--dnL);border:1.5px solid #E8B0B8;color:var(--dn);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--fm);}
+.pp-stats{display:grid;grid-template-columns:1fr 1fr 1fr;background:linear-gradient(180deg,rgba(248,252,255,.98),rgba(240,248,255,.95));border-bottom:1.5px solid var(--border);}
+.pp-stat{padding:10px 6px;text-align:center;border-right:1px solid var(--border);}
+.pp-stat:last-child{border:none;}
+.pp-stat-lbl{font-size:7.5px;font-weight:700;color:var(--t4);text-transform:uppercase;letter-spacing:.1em;}
+.pp-stat-v{font-size:13px;font-weight:800;color:var(--t);font-family:var(--fm);margin-top:2px;}
+.pp-stat-v.pos{color:var(--up);}
+.pp-stat-v.neg{color:var(--dn);}
+.pp-body{flex:1;overflow-y:auto;padding:12px 14px;}
+.pp-body::-webkit-scrollbar{width:3px;}
+.pp-body::-webkit-scrollbar-thumb{background:var(--gM);border-radius:2px;}
+
+/* Profile list */
+.sec-title{font-size:10px;font-weight:800;color:var(--t4);text-transform:uppercase;letter-spacing:.14em;margin:14px 0 8px;display:flex;align-items:center;gap:6px;}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.prof-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;}
+.prof-item{background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(242,248,255,.90));border:1.5px solid var(--border);border-radius:13px;padding:9px 12px;display:flex;align-items:center;gap:9px;cursor:pointer;transition:all .13s;}
+.prof-item:active{transform:scale(.97);}
+.prof-item.active-p{border-color:var(--o);background:var(--oL);}
+.pi-av{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;flex-shrink:0;}
+.pi-info{flex:1;}
+.pi-name{font-size:13px;font-weight:800;color:var(--t);}
+.pi-bal{font-size:11px;font-weight:700;color:var(--o);font-family:var(--fm);}
+.pi-check{font-size:16px;color:var(--o);}
+.add-prof-btn{width:100%;padding:11px;border-radius:13px;background:linear-gradient(180deg,var(--g3),var(--g),var(--g2));border:none;color:#fff;font-family:var(--f);font-size:13px;font-weight:800;box-shadow:0 4px 16px rgba(0,53,128,.3);cursor:pointer;transition:all .15s;}
+.add-prof-btn:active{transform:scale(.97);}
+
+/* History */
+.hist-item{background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(242,248,255,.90));border:1.5px solid var(--border);border-radius:11px;padding:9px 12px;margin-bottom:7px;}
+.hi-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;}
+.hi-ev{font-size:11px;font-weight:700;color:var(--t2);flex:1;line-height:1.35;}
+.hi-res{font-size:11px;font-weight:800;font-family:var(--fm);}
+.hi-res.win{color:var(--up);}
+.hi-res.loss{color:var(--dn);}
+.hi-res.pending{color:var(--t4);}
+.hi-bot{display:flex;justify-content:space-between;margin-top:4px;}
+.hi-choice{font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:.06em;}
+.hi-odds{font-size:9px;color:var(--t3);font-family:var(--fm);}
+
+/* OPERATOR PANEL */
+.op-overlay{position:fixed;inset:0;background:rgba(0,15,50,.55);backdrop-filter:blur(6px);z-index:800;opacity:0;pointer-events:none;transition:opacity .25s;}
+.op-overlay.open{opacity:1;pointer-events:all;}
+.op-panel{position:fixed;top:0;bottom:0;left:-100%;width:min(96vw,380px);background:linear-gradient(160deg,rgba(8,14,42,.99),rgba(4,8,28,.995));border-right:2px solid rgba(255,98,0,.25);box-shadow:8px 0 50px rgba(0,0,0,.5);z-index:801;transition:left .32s cubic-bezier(.22,.68,0,1.2);display:flex;flex-direction:column;overflow:hidden;}
+.op-panel.open{left:0;}
+.op-hdr{background:linear-gradient(90deg,rgba(0,40,100,.98),rgba(0,28,76,.99));border-bottom:3px solid var(--o);padding:13px 16px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;}
+.op-title-txt{font-size:12px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.14em;}
+.op-x{width:28px;height:28px;border-radius:50%;background:rgba(220,50,50,.7);border:none;color:#fff;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:var(--fm);}
+.op-body{flex:1;overflow-y:auto;padding:14px;}
+.op-body::-webkit-scrollbar{width:3px;}
+.op-body::-webkit-scrollbar-thumb{background:rgba(255,98,0,.3);border-radius:2px;}
+.op-sec{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(100,130,255,.10);}
+.op-sec:last-child{border:none;margin-bottom:0;}
+.op-sec-title{font-size:8px;font-weight:800;color:rgba(255,160,80,.7);text-transform:uppercase;letter-spacing:.16em;margin-bottom:9px;padding-bottom:4px;border-bottom:1px solid rgba(255,98,0,.2);}
+.op-lbl{font-size:9px;font-weight:700;color:rgba(200,215,255,.65);margin-bottom:3px;}
+.op-field{margin-bottom:7px;}
+.op-in{width:100%;padding:8px 11px;border-radius:9px;border:1.5px solid rgba(255,98,0,.22);background:rgba(15,22,60,.8);color:#fff;font-family:var(--fm);font-size:13px;font-weight:600;transition:border-color .15s;}
+.op-in:focus{outline:none;border-color:rgba(255,130,50,.6);}
+.op-in::placeholder{color:rgba(255,255,255,.25);}
+.op-sel{width:100%;padding:8px 11px;border-radius:9px;border:1.5px solid rgba(255,98,0,.22);background:rgba(15,22,60,.8);color:#fff;font-family:var(--f);font-size:12px;font-weight:600;}
+.op-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.op-btn{width:100%;padding:10px;border-radius:11px;border:1px solid rgba(255,98,0,.4);background:linear-gradient(180deg,rgba(255,130,30,.65),rgba(200,80,0,.88));color:#fff;font-weight:800;font-size:11px;cursor:pointer;font-family:var(--f);margin-top:5px;transition:all .12s;}
+.op-btn:active{transform:scale(.96);}
+.op-btn.navy{background:linear-gradient(180deg,rgba(0,80,200,.55),rgba(0,53,128,.85));border-color:rgba(100,160,255,.4);}
+.op-btn.success{background:linear-gradient(180deg,rgba(0,150,60,.65),rgba(0,110,40,.9));border-color:rgba(80,220,120,.4);}
+.op-btn.danger{background:linear-gradient(180deg,rgba(200,30,30,.65),rgba(160,15,15,.9));border-color:rgba(255,100,100,.4);}
+.odds-row{display:flex;flex-direction:column;gap:5px;margin-bottom:5px;}
+.odd-row-item{display:flex;align-items:center;gap:7px;}
+.odd-row-lbl{font-size:10px;color:rgba(200,215,255,.7);font-weight:700;min-width:56px;}
+.odd-row-in{flex:1;padding:6px 9px;border-radius:8px;border:1.5px solid rgba(255,98,0,.22);background:rgba(15,22,60,.8);color:#fff;font-family:var(--fm);font-size:13px;font-weight:700;}
+.odd-row-in:focus{outline:none;border-color:rgba(255,130,50,.6);}
+
+/* MODALS */
+.modal-bg{position:fixed;inset:0;background:rgba(0,20,60,.55);backdrop-filter:blur(6px);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .22s;}
+.modal-bg.open{opacity:1;pointer-events:all;}
+.modal{background:linear-gradient(160deg,rgba(10,18,50,.98),rgba(5,10,36,.99));border:1.5px solid rgba(100,140,255,.28);border-radius:20px;width:calc(100vw - 28px);max-width:400px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.55);transform:scale(.93);transition:transform .28s cubic-bezier(.22,.68,0,1.2);}
+.modal-bg.open .modal{transform:scale(1);}
+.modal-hdr{background:linear-gradient(90deg,var(--o2),var(--o),var(--o3));padding:14px 16px;}
+.modal-title{font-size:14px;font-weight:800;color:#fff;}
+.modal-body{padding:16px;}
+.modal-lbl{font-size:9px;font-weight:700;color:rgba(200,215,255,.7);margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em;}
+.modal-in{width:100%;padding:10px 13px;border-radius:11px;border:1.5px solid rgba(100,150,255,.3);background:rgba(15,25,65,.8);color:#fff;font-family:var(--fm);font-size:14px;font-weight:700;margin-bottom:10px;}
+.modal-in:focus{outline:none;border-color:rgba(255,150,80,.65);}
+.modal-footer{padding:12px 16px;border-top:1px solid rgba(100,140,255,.15);display:flex;gap:8px;}
+.modal-btn{flex:1;padding:11px;border-radius:12px;font-weight:800;font-size:12px;font-family:var(--f);cursor:pointer;border:none;transition:all .12s;}
+.modal-btn.cancel{background:rgba(100,120,180,.2);color:rgba(200,215,255,.75);border:1.5px solid rgba(100,140,255,.25);}
+.modal-btn.confirm{background:linear-gradient(180deg,var(--o3),var(--o),var(--o2));color:#fff;box-shadow:0 4px 16px rgba(255,98,0,.4);}
+.modal-btn:active{transform:scale(.96);}
+
+/* MY BETS */
+.bal-card{background:linear-gradient(150deg,var(--g) 0%,var(--g2) 50%,var(--g3) 100%);border-radius:16px;padding:15px;box-shadow:0 5px 22px rgba(0,35,120,.28),0 1px 0 rgba(255,255,255,.15) inset;margin-bottom:12px;position:relative;overflow:hidden;}
+.bal-card::before{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent);border-radius:16px 16px 50% 50%;}
+.bal-lbl{font-size:9px;color:rgba(255,255,255,.55);font-weight:700;text-transform:uppercase;letter-spacing:.14em;position:relative;z-index:1;}
+.bal-amount{font-size:30px;font-weight:800;color:#fff;font-family:var(--fm);line-height:1.1;position:relative;z-index:1;}
+.bal-sub{display:flex;gap:14px;margin-top:7px;position:relative;z-index:1;}
+.bal-sub-item{font-size:10px;color:rgba(255,255,255,.6);font-weight:600;}
+.bal-sub-item b{color:rgba(255,255,255,.9);}
+
+/* LEADERBOARD */
+.lb-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(242,248,255,.90));border:1.5px solid var(--border);border-radius:13px;margin-bottom:7px;}
+.lb-rank{font-size:15px;font-weight:800;font-family:var(--fm);color:var(--t4);min-width:24px;text-align:center;}
+.lb-rank.gold{color:#FFB300;}
+.lb-rank.silver{color:#9E9E9E;}
+.lb-rank.bronze{color:#CD7F32;}
+.lb-av{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0;}
+.lb-info{flex:1;}
+.lb-name{font-size:13px;font-weight:800;color:var(--t);}
+.lb-sub{font-size:10px;color:var(--t4);}
+.lb-roi{font-size:13px;font-weight:800;font-family:var(--fm);}
+.lb-roi.pos{color:var(--up);}
+.lb-roi.neg{color:var(--dn);}
+
+/* TOAST */
+.toast-wrap{position:fixed;top:68px;right:10px;left:10px;z-index:900;display:flex;flex-direction:column;gap:5px;pointer-events:none;}
+.toast{background:linear-gradient(135deg,rgba(0,28,80,.97),rgba(0,20,60,.99));color:#fff;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:600;box-shadow:var(--sh2);border:1px solid rgba(255,255,255,.08);border-left:3px solid var(--o);animation:toastin .22s ease;}
+@keyframes toastin{from{transform:translateY(-16px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* EMPTY */
+.empty{text-align:center;padding:40px 20px;color:var(--t4);}
+.empty-ico{font-size:38px;margin-bottom:10px;}
+.empty-txt{font-size:13px;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+
+<header class="hdr">
+  <div class="hdr-main">
+    <div class="logo-mark"><span class="logo-mark-txt">LB</span></div>
+    <div class="logo-text">
+      <div class="logo-name">Lewa Bukmacherka</div>
+      <div class="logo-sub">Zaklady fikcyjne</div>
+    </div>
+    <div class="hdr-r">
+      <div class="prof-pill" id="prof-pill">
+        <div class="prof-avatar" id="hdr-av" style="background:var(--g)">?</div>
+        <div>
+          <div class="prof-pname" id="hdr-name">Brak profilu</div>
+          <div class="prof-pbal" id="hdr-bal">---</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <!-- HOME -->
+  <div id="view-home" class="view act">
+    <div class="stats-bar">
+      <div class="sb-s"><div class="sb-lbl">Aktywne</div><div class="sb-val ora" id="st-active">0</div></div>
+      <div class="sb-s"><div class="sb-lbl">Pula</div><div class="sb-val" id="st-pool">---</div></div>
+      <div class="sb-s"><div class="sb-lbl">Gracze</div><div class="sb-val grn" id="st-players">0</div></div>
+      <div class="sb-s"><div class="sb-lbl">Rozlicz.</div><div class="sb-val" id="st-resolved">0</div></div>
+    </div>
+    <div id="events-list"></div>
+  </div>
+
+  <!-- MY BETS -->
+  <div id="view-mybets" class="view">
+    <div id="mybets-wrap"></div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div id="view-lb" class="view">
+    <div id="lb-wrap"></div>
+  </div>
+</div>
+
+<nav class="bot-nav">
+  <button class="bot-btn act" id="nav-home">
+    <div class="bot-lbl-ico">&#9679;</div>
+    <span class="bot-lbl">Oferta</span>
+  </button>
+  <button class="bot-btn" id="nav-mybets">
+    <div class="bot-lbl-ico">&#9632;</div>
+    <span class="bot-lbl">Moje</span>
+  </button>
+  <button class="bot-btn" id="nav-lb">
+    <div class="bot-lbl-ico">&#9650;</div>
+    <span class="bot-lbl">Ranking</span>
+  </button>
+</nav>
+
+<!-- BETSLIP FAB -->
+<div class="bs-fab" id="bs-fab">
+  <span class="bs-fab-ico">&#9632;</span>
+  <div class="bs-badge" id="bs-badge"></div>
+</div>
+
+<!-- OPERATOR FAB -->
+<div class="op-fab" id="op-fab">
+  <span class="op-fab-ico">OP</span>
+</div>
+
+<!-- BETSLIP DRAWER -->
+<div class="overlay" id="bs-overlay"></div>
+<div class="bs-drawer" id="bs-drawer">
+  <div class="bs-handle"></div>
+  <div class="bs-hdr">
+    <span class="bs-title">Kupon zakladow</span>
+    <div class="bs-close-btn" id="bs-close">x</div>
+  </div>
+  <div class="bs-body" id="bs-body"></div>
+  <div class="bs-footer" id="bs-footer" style="display:none">
+    <div class="bs-qs-row">
+      <div class="bs-qs" data-amt="10">+10</div>
+      <div class="bs-qs" data-amt="25">+25</div>
+      <div class="bs-qs" data-amt="50">+50</div>
+      <div class="bs-qs" data-amt="100">+100</div>
+    </div>
+    <div class="bs-total-row">
+      <span class="bs-total-lbl">Potencjalny zwrot</span>
+      <span class="bs-total-v" id="bs-total">---</span>
+    </div>
+    <button class="bs-submit" id="bs-submit">POSTAW ZAKLAD</button>
+  </div>
+</div>
+
+<!-- PROFILE PANEL -->
+<div class="pp-overlay" id="pp-overlay"></div>
+<div class="prof-panel" id="prof-panel">
+  <div class="pp-hdr">
+    <div class="pp-hdr-top">
+      <div class="pp-big-av" id="pp-big-av" style="background:var(--g)">?</div>
+      <div class="pp-info">
+        <div class="pp-pname" id="pp-pname">Brak profilu</div>
+        <div class="pp-ptag" id="pp-ptag">Wybierz profil</div>
+      </div>
+      <div class="pp-x" id="pp-x">x</div>
+    </div>
+  </div>
+  <div class="pp-stats">
+    <div class="pp-stat"><div class="pp-stat-lbl">Bilans</div><div class="pp-stat-v" id="pp-bal">---</div></div>
+    <div class="pp-stat"><div class="pp-stat-lbl">Zaklady</div><div class="pp-stat-v" id="pp-nbets">0</div></div>
+    <div class="pp-stat"><div class="pp-stat-lbl">ROI</div><div class="pp-stat-v" id="pp-roi">---</div></div>
+  </div>
+  <div class="pp-body">
+    <div class="sec-title">Profile graczy</div>
+    <div class="prof-list" id="prof-list"></div>
+    <button class="add-prof-btn" id="add-prof-btn">+ Dodaj profil</button>
+    <div class="sec-title" style="margin-top:16px">Historia zakladow</div>
+    <div id="pp-hist"></div>
+  </div>
+</div>
+
+<!-- OPERATOR PANEL -->
+<div class="op-overlay" id="op-overlay"></div>
+<div class="op-panel" id="op-panel">
+  <div class="op-hdr">
+    <span class="op-title-txt">Panel Operatora</span>
+    <div class="op-x" id="op-x">x</div>
+  </div>
+  <div class="op-body">
+
+    <div class="op-sec">
+      <div class="op-sec-title">Nowe wydarzenie</div>
+      <div class="op-field">
+        <div class="op-lbl">Tytul</div>
+        <input class="op-in" id="op-title" placeholder="np. Kto wygra wybory?">
+      </div>
+      <div class="op-field">
+        <div class="op-lbl">Opis (opcjonalny)</div>
+        <input class="op-in" id="op-desc" placeholder="Dodatkowy kontekst...">
+      </div>
+      <div class="op-field">
+        <div class="op-lbl">Typ</div>
+        <select class="op-sel" id="op-type">
+          <option value="yesno">Tak / Nie</option>
+          <option value="1x2">1 / X / 2</option>
+          <option value="custom">Wlasne opcje</option>
+        </select>
+      </div>
+      <div class="op-field" id="custom-opts-field" style="display:none">
+        <div class="op-lbl">Opcje (po przecinku)</div>
+        <input class="op-in" id="op-custom-opts" placeholder="np. Opcja A,Opcja B,Opcja C">
+      </div>
+      <div class="op-field">
+        <div class="op-lbl">Kursy startowe</div>
+        <div class="odds-row" id="op-odds-inputs"></div>
+      </div>
+      <button class="op-btn" id="btn-add-event">Dodaj wydarzenie</button>
+    </div>
+
+    <div class="op-sec">
+      <div class="op-sec-title">Rozlicz wydarzenie</div>
+      <div class="op-field">
+        <div class="op-lbl">Wydarzenie</div>
+        <select class="op-sel" id="op-res-ev"></select>
+      </div>
+      <div class="op-field">
+        <div class="op-lbl">Wynik</div>
+        <select class="op-sel" id="op-res-opt"></select>
+      </div>
+      <button class="op-btn success" id="btn-resolve">Rozlicz i wyplac</button>
+    </div>
+
+    <div class="op-sec">
+      <div class="op-sec-title">Status wydarzenia</div>
+      <div class="op-field">
+        <div class="op-lbl">Wydarzenie</div>
+        <select class="op-sel" id="op-status-ev"></select>
+      </div>
+      <div class="op-grid">
+        <button class="op-btn" id="btn-set-live">LIVE</button>
+        <button class="op-btn navy" id="btn-set-open">Otwarte</button>
+      </div>
+    </div>
+
+    <div class="op-sec">
+      <div class="op-sec-title">Zarzadzanie graczami</div>
+      <div class="op-field">
+        <div class="op-lbl">Gracz</div>
+        <select class="op-sel" id="op-player-sel"></select>
+      </div>
+      <div class="op-field">
+        <div class="op-lbl">Nowy bilans (PLN)</div>
+        <input class="op-in" id="op-player-bal" type="number" placeholder="np. 1000">
+      </div>
+      <button class="op-btn navy" id="btn-set-bal">Ustaw bilans</button>
+      <button class="op-btn danger" id="btn-del-ev">Usun wybrane wydarzenie</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADD PROFILE MODAL -->
+<div class="modal-bg" id="modal-add-prof">
+  <div class="modal">
+    <div class="modal-hdr"><div class="modal-title">Nowy profil gracza</div></div>
+    <div class="modal-body">
+      <div class="modal-lbl">Nazwa gracza</div>
+      <input class="modal-in" id="new-prof-name" placeholder="np. Tomek" maxlength="20">
+      <div class="modal-lbl">Startowy bilans (PLN)</div>
+      <input class="modal-in" id="new-prof-bal" type="number" value="1000" min="0">
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn cancel" id="modal-cancel">Anuluj</button>
+      <button class="modal-btn confirm" id="modal-confirm">Utworz</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="twrap"></div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+var S = {
+  profiles: [],
+  activeProfile: null,
+  events: [],
+  bets: [],
+  nextEvId: 1,
+  nextBetId: 1,
+  nextProfId: 1
+};
+
+var betslip = []; // {eventId, optionIdx, stake, odds, label, evTitle}
+
+var COLORS = [
+  'linear-gradient(145deg,#003580,#002060)',
+  'linear-gradient(145deg,#FF6200,#E55A00)',
+  'linear-gradient(145deg,#007A32,#00843D)',
+  'linear-gradient(145deg,#7B1FA2,#6A0080)',
+  'linear-gradient(145deg,#C40022,#D90020)',
+  'linear-gradient(145deg,#00838F,#006064)'
+];
+
+// ============================================================
+// LS
+// ============================================================
+function lsSave() {
+  try { localStorage.setItem('lewa_v1', JSON.stringify(S)); } catch(e) {}
+}
+function lsLoad() {
+  try {
+    var r = localStorage.getItem('lewa_v1');
+    if (r) { var d = JSON.parse(r); Object.assign(S, d); }
+  } catch(e) {}
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function fmtM(n) {
+  if (n === undefined || n === null || isNaN(n)) return '---';
+  return n.toLocaleString('pl-PL', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function toast(msg) {
+  var w = document.getElementById('twrap');
+  var t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  w.appendChild(t);
+  setTimeout(function() { if (t.parentNode) t.parentNode.removeChild(t); }, 4000);
+}
+
+function getActiveProfile() {
+  if (!S.activeProfile) return null;
+  for (var i = 0; i < S.profiles.length; i++) {
+    if (S.profiles[i].id === S.activeProfile) return S.profiles[i];
+  }
+  return null;
+}
+
+function colorFor(id) {
+  return COLORS[id % COLORS.length];
+}
+
+function initials(name) {
+  return name ? name[0].toUpperCase() : '?';
+}
+
+// ============================================================
+// NAV
+// ============================================================
+function goNav(id) {
+  var views = document.querySelectorAll('.view');
+  for (var i = 0; i < views.length; i++) views[i].classList.remove('act');
+  var btns = document.querySelectorAll('.bot-btn');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('act');
+  document.getElementById('view-' + id).classList.add('act');
+  document.getElementById('nav-' + id).classList.add('act');
+  if (id === 'mybets') renderMyBets();
+  if (id === 'lb') renderLeaderboard();
+}
+
+document.getElementById('nav-home').addEventListener('click', function() { goNav('home'); });
+document.getElementById('nav-mybets').addEventListener('click', function() { goNav('mybets'); });
+document.getElementById('nav-lb').addEventListener('click', function() { goNav('lb'); });
+
+// ============================================================
+// PROFILE
+// ============================================================
+function updateHdrProfile() {
+  var p = getActiveProfile();
+  var av = document.getElementById('hdr-av');
+  var nm = document.getElementById('hdr-name');
+  var bl = document.getElementById('hdr-bal');
+  if (p) {
+    av.textContent = initials(p.name);
+    av.style.background = colorFor(p.id);
+    nm.textContent = p.name;
+    bl.textContent = fmtM(p.balance) + ' PLN';
+  } else {
+    av.textContent = '?';
+    av.style.background = 'var(--g)';
+    nm.textContent = 'Brak profilu';
+    bl.textContent = '---';
+  }
+}
+
+function openProfPanel() {
+  renderProfPanel();
+  document.getElementById('pp-overlay').classList.add('open');
+  document.getElementById('prof-panel').classList.add('open');
+}
+function closeProfPanel() {
+  document.getElementById('pp-overlay').classList.remove('open');
+  document.getElementById('prof-panel').classList.remove('open');
+}
+
+document.getElementById('prof-pill').addEventListener('click', openProfPanel);
+document.getElementById('pp-overlay').addEventListener('click', closeProfPanel);
+document.getElementById('pp-x').addEventListener('click', closeProfPanel);
+
+function switchProfile(id) {
+  S.activeProfile = id;
+  lsSave();
+  updateHdrProfile();
+  renderProfPanel();
+  renderEvents();
+  closeProfPanel();
+  toast('Przelaczono profil');
+}
+
+function renderProfPanel() {
+  var p = getActiveProfile();
+  var av = document.getElementById('pp-big-av');
+  if (p) {
+    av.textContent = initials(p.name);
+    av.style.background = colorFor(p.id);
+    document.getElementById('pp-pname').textContent = p.name;
+    document.getElementById('pp-ptag').textContent = 'Aktywny gracz';
+    var myBets = S.bets.filter(function(b) { return b.profileId === p.id; });
+    var res = myBets.filter(function(b) { return b.result !== 'pending'; });
+    var totalS = res.reduce(function(a, b) { return a + b.stake; }, 0);
+    var totalR = res.reduce(function(a, b) { return a + (b.payout || 0); }, 0);
+    var roi = totalS > 0 ? (totalR - totalS) / totalS * 100 : 0;
+    document.getElementById('pp-bal').textContent = fmtM(p.balance);
+    document.getElementById('pp-nbets').textContent = myBets.length;
+    var roiEl = document.getElementById('pp-roi');
+    roiEl.textContent = (roi >= 0 ? '+' : '') + roi.toFixed(1) + '%';
+    roiEl.className = 'pp-stat-v ' + (roi > 0 ? 'pos' : roi < 0 ? 'neg' : '');
+  } else {
+    av.textContent = '?';
+    av.style.background = 'var(--g)';
+    document.getElementById('pp-pname').textContent = 'Brak profilu';
+    document.getElementById('pp-ptag').textContent = 'Wybierz lub dodaj profil';
+    document.getElementById('pp-bal').textContent = '---';
+    document.getElementById('pp-nbets').textContent = '0';
+    document.getElementById('pp-roi').textContent = '---';
+  }
+  renderProfList();
+  renderPPHistory();
+}
+
+function renderProfList() {
+  var el = document.getElementById('prof-list');
+  if (!S.profiles.length) {
+    el.innerHTML = '<div style="color:rgba(100,130,200,.7);font-size:11px;text-align:center;padding:12px">Brak profili</div>';
+    return;
+  }
+  var html = '';
+  S.profiles.forEach(function(prof) {
+    var active = prof.id === S.activeProfile;
+    html += '<div class="prof-item' + (active ? ' active-p' : '') + '" data-pid="' + prof.id + '">';
+    html += '<div class="pi-av" style="background:' + colorFor(prof.id) + '">' + initials(prof.name) + '</div>';
+    html += '<div class="pi-info"><div class="pi-name">' + prof.name + '</div>';
+    html += '<div class="pi-bal">' + fmtM(prof.balance) + ' PLN</div></div>';
+    if (active) html += '<div class="pi-check">&#10003;</div>';
+    html += '</div>';
+  });
+  el.innerHTML = html;
+  el.querySelectorAll('.prof-item').forEach(function(item) {
+    item.addEventListener('click', function() {
+      switchProfile(parseInt(this.dataset.pid));
+    });
+  });
+}
+
+function renderPPHistory() {
+  var el = document.getElementById('pp-hist');
+  var p = getActiveProfile();
+  if (!p) { el.innerHTML = '<div style="color:var(--t4);font-size:11px;text-align:center;padding:10px">Wybierz profil</div>'; return; }
+  var myBets = S.bets.filter(function(b) { return b.profileId === p.id; }).slice().reverse();
+  if (!myBets.length) { el.innerHTML = '<div style="color:var(--t4);font-size:11px;text-align:center;padding:12px">Brak zakladow</div>'; return; }
+  var html = '';
+  myBets.forEach(function(b) {
+    var ev = null;
+    for (var i = 0; i < S.events.length; i++) { if (S.events[i].id === b.eventId) { ev = S.events[i]; break; } }
+    var cls = b.result === 'win' ? 'win' : b.result === 'loss' ? 'loss' : 'pending';
+    var resTxt = b.result === 'win' ? '+' + fmtM(b.payout - b.stake) : b.result === 'loss' ? '-' + fmtM(b.stake) : 'Oczekuje';
+    html += '<div class="hist-item">';
+    html += '<div class="hi-top"><div class="hi-ev">' + (ev ? ev.title : 'Usuniete') + '</div>';
+    html += '<div class="hi-res ' + cls + '">' + resTxt + '</div></div>';
+    html += '<div class="hi-bot"><span class="hi-choice">' + b.label + ' · ' + fmtM(b.stake) + ' PLN</span>';
+    html += '<span class="hi-odds">@' + b.odds.toFixed(2) + '</span></div>';
+    html += '</div>';
+  });
+  el.innerHTML = html;
+}
+
+// ADD PROFILE
+document.getElementById('add-prof-btn').addEventListener('click', function() {
+  document.getElementById('new-prof-name').value = '';
+  document.getElementById('new-prof-bal').value = '1000';
+  document.getElementById('modal-add-prof').classList.add('open');
+  setTimeout(function() { document.getElementById('new-prof-name').focus(); }, 300);
+});
+document.getElementById('modal-cancel').addEventListener('click', function() {
+  document.getElementById('modal-add-prof').classList.remove('open');
+});
+document.getElementById('modal-confirm').addEventListener('click', function() {
+  var name = document.getElementById('new-prof-name').value.trim();
+  var bal = parseFloat(document.getElementById('new-prof-bal').value) || 1000;
+  if (!name) { toast('Podaj nazwe!'); return; }
+  var prof = { id: S.nextProfId++, name: name, balance: bal, startBalance: bal };
+  S.profiles.push(prof);
+  S.activeProfile = prof.id;
+  lsSave();
+  updateHdrProfile();
+  renderProfPanel();
+  updateOpPlayerSel();
+  document.getElementById('modal-add-prof').classList.remove('open');
+  toast('Dodano profil: ' + name);
+});
+
+// ============================================================
+// EVENTS
+// ============================================================
+function recalcOdds(ev) {
+  if (!ev._pool) ev._pool = ev.options.map(function() { return 100; });
+  var total = ev._pool.reduce(function(a, b) { return a + b; }, 0);
+  var margin = 1.08;
+  ev.options.forEach(function(opt, i) {
+    var prob = ev._pool[i] / total;
+    var raw = 1 / (prob / margin);
+    raw = Math.max(1.05, Math.min(25, raw));
+    raw += (Math.random() - 0.5) * 0.03;
+    raw = Math.max(1.05, raw);
+    var newOdds = Math.round(raw * 100) / 100;
+    if (opt._prevOdds !== undefined) {
+      opt._dir = newOdds > opt._prevOdds + 0.005 ? 'up' : newOdds < opt._prevOdds - 0.005 ? 'dn' : '';
+    } else {
+      opt._dir = '';
+    }
+    opt._prevOdds = newOdds;
+    opt.odds = newOdds;
+  });
+}
+
+function botTick() {
+  S.events.forEach(function(ev) {
+    if (ev.status !== 'live' && ev.status !== 'open') return;
+    if (!ev._pool) ev._pool = ev.options.map(function() { return 100; });
+    var idx = Math.floor(Math.random() * ev.options.length);
+    var delta = (Math.random() * 7 + 1) * (Math.random() > 0.5 ? 1 : -1);
+    ev._pool[idx] = Math.max(10, ev._pool[idx] + delta * 0.35);
+    recalcOdds(ev);
+  });
+  renderEvents();
+  lsSave();
+}
+
+function applyUserBet(ev, optIdx, amount) {
+  if (!ev._pool) ev._pool = ev.options.map(function() { return 100; });
+  ev._pool[optIdx] += amount * 1.9;
+  ev.options.forEach(function(_, i) {
+    if (i !== optIdx) ev._pool[i] += amount * 0.12;
+  });
+  recalcOdds(ev);
+}
+
+function renderEvents() {
+  var el = document.getElementById('events-list');
+  var evs = S.events.filter(function(e) { return e.status !== 'archived'; });
+  evs.sort(function(a, b) {
+    if (a.status === 'live' && b.status !== 'live') return -1;
+    if (b.status === 'live' && a.status !== 'live') return 1;
+    return b.id - a.id;
+  });
+  if (!evs.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-ico">&#9679;</div><div class="empty-txt">Brak wydarzen. Operator dodaje przez panel OP.</div></div>';
+    updateStatsBar();
+    return;
+  }
+  var html = '';
+  evs.forEach(function(ev) {
+    html += buildEventCard(ev);
+  });
+  el.innerHTML = html;
+  // Attach click handlers to odd buttons
+  el.querySelectorAll('.odd-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var evId = parseInt(this.dataset.evid);
+      var optIdx = parseInt(this.dataset.optidx);
+      handleOddClick(evId, optIdx);
+    });
+  });
+  updateStatsBar();
+}
+
+function buildEventCard(ev) {
+  var isLive = ev.status === 'live';
+  var isRes = ev.status === 'resolved';
+  var p = getActiveProfile();
+
+  var myBets = S.bets.filter(function(b) {
+    return b.eventId === ev.id && p && b.profileId === p.id && b.result === 'pending';
+  });
+  var totalPool = S.bets.filter(function(b) { return b.eventId === ev.id; })
+    .reduce(function(a, b) { return a + b.stake; }, 0);
+
+  var badgeHtml = '';
+  if (isLive) badgeHtml = '<span class="bdg bdg-live">LIVE</span>';
+  else if (isRes) badgeHtml = '<span class="bdg bdg-resolved">Rozliczone</span>';
+  else badgeHtml = '<span class="bdg bdg-open">Otwarte</span>';
+
+  var html = '<div class="ev-card' + (isLive ? ' is-live' : '') + (isRes ? ' is-resolved' : '') + '" id="evc-' + ev.id + '">';
+  html += '<div class="ev-top">';
+  html += '<div class="ev-meta">';
+  if (isLive) html += '<div class="ev-live-dot"></div>';
+  html += badgeHtml;
+  html += '<span style="font-size:9px;color:var(--t4);font-family:var(--fm);margin-left:auto">#' + ev.id + '</span>';
+  html += '</div>';
+  html += '<div class="ev-title">' + ev.title + '</div>';
+  if (ev.desc) html += '<div class="ev-desc">' + ev.desc + '</div>';
+  html += '</div>';
+
+  if (!isRes) {
+    var poolTotal = ev._pool ? ev._pool.reduce(function(a,b){return a+b;},0) : ev.options.length * 100;
+    html += '<div class="ev-odds">';
+    ev.options.forEach(function(opt, i) {
+      var inBS = false;
+      for (var j = 0; j < betslip.length; j++) {
+        if (betslip[j].eventId === ev.id && betslip[j].optionIdx === i) { inBS = true; break; }
+      }
+      var dirCls = opt._dir === 'up' ? 'anim-up' : opt._dir === 'dn' ? 'anim-dn' : '';
+      var pct = ev._pool ? Math.round(ev._pool[i] / poolTotal * 100) : Math.round(100 / ev.options.length);
+      html += '<div class="odd-btn' + (inBS ? ' sel' : '') + ' ' + dirCls + '" data-evid="' + ev.id + '" data-optidx="' + i + '">';
+      html += '<div class="odd-arrow ' + (opt._dir === 'up' ? 'up' : opt._dir === 'dn' ? 'dn' : '') + '">';
+      html += opt._dir === 'up' ? '&#9650;' : opt._dir === 'dn' ? '&#9660;' : '';
+      html += '</div>';
+      html += '<div class="odd-lbl">' + opt.label + '</div>';
+      html += '<div class="odd-v">' + opt.odds.toFixed(2) + '</div>';
+      html += '<div class="odd-bar"><div class="odd-bar-fill" style="width:' + pct + '%"></div></div>';
+      html += '</div>';
+    });
+    html += '</div>';
+  } else {
+    var wLabel = ev.options[ev.resolvedOption] ? ev.options[ev.resolvedOption].label : '?';
+    html += '<div class="ev-resolved-bar">Wynik: ' + wLabel + '</div>';
+  }
+
+  html += '<div class="ev-bot">';
+  if (totalPool > 0) html += '<span class="ev-pool-txt">Pula: ' + fmtM(totalPool) + ' PLN</span>';
+  if (myBets.length) {
+    var myTotal = myBets.reduce(function(a,b){return a+b.stake;},0);
+    html += '<span class="ev-yours">Twoj: ' + fmtM(myTotal) + ' PLN</span>';
+  }
+  html += '</div></div>';
+  return html;
+}
+
+function handleOddClick(evId, optIdx) {
+  var ev = null;
+  for (var i = 0; i < S.events.length; i++) { if (S.events[i].id === evId) { ev = S.events[i]; break; } }
+  if (!ev || ev.status === 'resolved') return;
+  if (!S.activeProfile) {
+    toast('Wybierz profil, aby obstawiac!');
+    openProfPanel();
+    return;
+  }
+  var existing = -1;
+  for (var i = 0; i < betslip.length; i++) {
+    if (betslip[i].eventId === evId) { existing = i; break; }
+  }
+  if (existing >= 0) {
+    if (betslip[existing].optionIdx === optIdx) {
+      betslip.splice(existing, 1);
+    } else {
+      betslip[existing].optionIdx = optIdx;
+      betslip[existing].odds = ev.options[optIdx].odds;
+      betslip[existing].label = ev.options[optIdx].label;
+    }
+  } else {
+    betslip.push({ eventId: evId, optionIdx: optIdx, odds: ev.options[optIdx].odds, label: ev.options[optIdx].label, evTitle: ev.title, stake: 50 });
+  }
+  updateBsFab();
+  renderEvents();
+  if (betslip.length > 0) openBetslip();
+}
+
+function updateStatsBar() {
+  var active = S.events.filter(function(e) { return e.status === 'live' || e.status === 'open'; }).length;
+  var pool = S.bets.reduce(function(a,b){return a+b.stake;},0);
+  var resolved = S.events.filter(function(e) { return e.status === 'resolved'; }).length;
+  document.getElementById('st-active').textContent = active;
+  document.getElementById('st-pool').textContent = pool > 0 ? fmtM(pool) : '---';
+  document.getElementById('st-players').textContent = S.profiles.length;
+  document.getElementById('st-resolved').textContent = resolved;
+}
+
+// ============================================================
+// BETSLIP
+// ============================================================
+function updateBsFab() {
+  var fab = document.getElementById('bs-fab');
+  var badge = document.getElementById('bs-badge');
+  if (betslip.length > 0) {
+    fab.style.display = 'flex';
+    badge.textContent = betslip.length;
+  } else {
+    fab.style.display = 'none';
+    badge.textContent = '';
+  }
+}
+
+function openBetslip() {
+  renderBetslip();
+  document.getElementById('bs-overlay').classList.add('open');
+  document.getElementById('bs-drawer').classList.add('open');
+}
+function closeBetslip() {
+  document.getElementById('bs-overlay').classList.remove('open');
+  document.getElementById('bs-drawer').classList.remove('open');
+}
+
+document.getElementById('bs-fab').addEventListener('click', openBetslip);
+document.getElementById('bs-overlay').addEventListener('click', closeBetslip);
+document.getElementById('bs-close').addEventListener('click', closeBetslip);
+
+function renderBetslip() {
+  var body = document.getElementById('bs-body');
+  var footer = document.getElementById('bs-footer');
+  if (!betslip.length) {
+    body.innerHTML = '<div class="bs-empty">Brak pozycji w kuponie<br><span style="font-size:10px;color:var(--t4)">Kliknij kurs na liscie wydarzen</span></div>';
+    footer.style.display = 'none';
+    return;
+  }
+  footer.style.display = 'block';
+  var html = '';
+  betslip.forEach(function(b, i) {
+    var ev = null;
+    for (var j = 0; j < S.events.length; j++) { if (S.events[j].id === b.eventId) { ev = S.events[j]; break; } }
+    var curOdds = ev ? ev.options[b.optionIdx].odds : b.odds;
+    var win = (b.stake * curOdds).toFixed(2);
+    html += '<div class="bs-item">';
+    html += '<div class="bs-rm" data-idx="' + i + '">x</div>';
+    html += '<div class="bs-item-top"><div class="bs-item-ev">' + b.evTitle + '</div>';
+    html += '<div class="bs-item-odd">@' + curOdds.toFixed(2) + '</div></div>';
+    html += '<div class="bs-item-choice">-- ' + b.label + '</div>';
+    html += '<div class="bs-stake-row"><span class="bs-stake-lbl">Stawka</span>';
+    html += '<input class="bs-stake-in" type="number" value="' + b.stake + '" min="1" data-idx="' + i + '"></div>';
+    html += '<div class="bs-win-txt">Wyplata: ' + fmtM(parseFloat(win)) + ' PLN</div>';
+    html += '</div>';
+  });
+  body.innerHTML = html;
+
+  body.querySelectorAll('.bs-rm').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      betslip.splice(parseInt(this.dataset.idx), 1);
+      updateBsFab();
+      renderBetslip();
+      renderEvents();
+      if (!betslip.length) closeBetslip();
+    });
+  });
+  body.querySelectorAll('.bs-stake-in').forEach(function(inp) {
+    inp.addEventListener('input', function() {
+      var idx = parseInt(this.dataset.idx);
+      betslip[idx].stake = Math.max(1, parseFloat(this.value) || 1);
+      renderBetslip();
+    });
+  });
+
+  var totalWin = betslip.reduce(function(acc, b) {
+    var ev = null;
+    for (var j = 0; j < S.events.length; j++) { if (S.events[j].id === b.eventId) { ev = S.events[j]; break; } }
+    var curOdds = ev ? ev.options[b.optionIdx].odds : b.odds;
+    return acc + b.stake * curOdds;
+  }, 0);
+  document.getElementById('bs-total').textContent = fmtM(totalWin) + ' PLN';
+}
+
+// Quick stakes
+document.querySelectorAll('.bs-qs').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var amt = parseInt(this.dataset.amt);
+    betslip.forEach(function(b) { b.stake = amt; });
+    renderBetslip();
+  });
+});
+
+document.getElementById('bs-submit').addEventListener('click', function() {
+  var p = getActiveProfile();
+  if (!p) { toast('Wybierz profil!'); return; }
+  var total = betslip.reduce(function(a,b){return a+b.stake;},0);
+  if (total > p.balance) { toast('Niewystarczajacy bilans! Masz ' + fmtM(p.balance) + ' PLN'); return; }
+
+  betslip.forEach(function(b) {
+    var ev = null;
+    for (var j = 0; j < S.events.length; j++) { if (S.events[j].id === b.eventId) { ev = S.events[j]; break; } }
+    if (!ev) return;
+    var curOdds = ev.options[b.optionIdx].odds;
+    var bet = { id: S.nextBetId++, profileId: p.id, eventId: b.eventId, optionIdx: b.optionIdx, stake: b.stake, odds: curOdds, label: b.label, evTitle: b.evTitle, placed: Date.now(), result: 'pending', payout: 0 };
+    S.bets.push(bet);
+    applyUserBet(ev, b.optionIdx, b.stake);
+  });
+
+  p.balance -= total;
+  betslip = [];
+  updateBsFab();
+  lsSave();
+  closeBetslip();
+  renderEvents();
+  updateHdrProfile();
+  toast('Zaklad postawiony! Stawka: ' + fmtM(total) + ' PLN');
+});
+
+// ============================================================
+// MY BETS
+// ============================================================
+function renderMyBets() {
+  var el = document.getElementById('mybets-wrap');
+  var p = getActiveProfile();
+  if (!p) {
+    el.innerHTML = '<div class="empty"><div class="empty-ico">&#9679;</div><div class="empty-txt">Wybierz profil aby zobaczyc zaklady</div></div>';
+    return;
+  }
+  var myBets = S.bets.filter(function(b) { return b.profileId === p.id; }).slice().reverse();
+  if (!myBets.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-ico">&#9632;</div><div class="empty-txt">Brak zakladow. Postaw pierwszy!</div></div>';
+    return;
+  }
+  var pending = myBets.filter(function(b) { return b.result === 'pending'; });
+  var resolved = myBets.filter(function(b) { return b.result !== 'pending'; });
+  var totalS = resolved.reduce(function(a,b){return a+b.stake;},0);
+  var totalR = resolved.reduce(function(a,b){return a+(b.payout||0);},0);
+  var profit = totalR - totalS;
+  var roi = totalS > 0 ? profit / totalS * 100 : 0;
+
+  var html = '';
+  if (resolved.length) {
+    html += '<div class="bal-card">';
+    html += '<div class="bal-lbl">Bilans konta</div>';
+    html += '<div class="bal-amount">' + fmtM(p.balance) + ' PLN</div>';
+    html += '<div class="bal-sub">';
+    html += '<div class="bal-sub-item">Profit: <b style="color:' + (profit >= 0 ? '#88FFAA' : '#FFAAAA') + '">' + (profit >= 0 ? '+' : '') + fmtM(profit) + ' PLN</b></div>';
+    html += '<div class="bal-sub-item">ROI: <b style="color:' + (roi >= 0 ? '#88FFAA' : '#FFAAAA') + '">' + (roi >= 0 ? '+' : '') + roi.toFixed(1) + '%</b></div>';
+    html += '</div></div>';
+  }
+  if (pending.length) {
+    html += '<div class="sec-title">Oczekujace (' + pending.length + ')</div>';
+    pending.forEach(function(b) { html += betCard(b); });
+  }
+  if (resolved.length) {
+    html += '<div class="sec-title">Historia</div>';
+    resolved.forEach(function(b) { html += betCard(b); });
+  }
+  el.innerHTML = html;
+}
+
+function betCard(b) {
+  var ev = null;
+  for (var i = 0; i < S.events.length; i++) { if (S.events[i].id === b.eventId) { ev = S.events[i]; break; } }
+  var cls = b.result === 'win' ? 'win' : b.result === 'loss' ? 'loss' : 'pending';
+  var resTxt = b.result === 'win' ? '+' + fmtM(b.payout - b.stake) + ' PLN' : b.result === 'loss' ? '-' + fmtM(b.stake) + ' PLN' : 'Oczekuje...';
+  var html = '<div class="hist-item">';
+  html += '<div class="hi-top"><div class="hi-ev">' + (b.evTitle || 'Usuniete') + '</div>';
+  html += '<div class="hi-res ' + cls + '">' + resTxt + '</div></div>';
+  html += '<div class="hi-bot"><span class="hi-choice">' + b.label + ' · ' + fmtM(b.stake) + ' PLN</span>';
+  html += '<span class="hi-odds">@' + b.odds.toFixed(2) + ' · ' + new Date(b.placed).toLocaleDateString('pl-PL') + '</span></div>';
+  html += '</div>';
+  return html;
+}
+
+// ============================================================
+// LEADERBOARD
+// ============================================================
+function renderLeaderboard() {
+  var el = document.getElementById('lb-wrap');
+  if (!S.profiles.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-ico">&#9650;</div><div class="empty-txt">Brak graczy</div></div>';
+    return;
+  }
+  var ranked = S.profiles.map(function(prof) {
+    var bets = S.bets.filter(function(b) { return b.profileId === prof.id; });
+    var res = bets.filter(function(b) { return b.result !== 'pending'; });
+    var totalS = res.reduce(function(a,b){return a+b.stake;},0);
+    var totalR = res.reduce(function(a,b){return a+(b.payout||0);},0);
+    var profit = totalR - totalS;
+    var roi = totalS > 0 ? profit / totalS * 100 : 0;
+    var wins = res.filter(function(b){return b.result==='win';}).length;
+    return { prof: prof, profit: profit, roi: roi, wins: wins, nbets: bets.length };
+  });
+  ranked.sort(function(a, b) { return b.profit - a.profit; });
+
+  var html = '<div class="sec-title">Ranking zysku</div>';
+  ranked.forEach(function(item, i) {
+    var rankCls = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
+    var rankTxt = i === 0 ? '1' : i === 1 ? '2' : i === 2 ? '3' : (i + 1) + '';
+    html += '<div class="lb-item">';
+    html += '<div class="lb-rank ' + rankCls + '">' + rankTxt + '</div>';
+    html += '<div class="lb-av" style="background:' + colorFor(item.prof.id) + '">' + initials(item.prof.name) + '</div>';
+    html += '<div class="lb-info"><div class="lb-name">' + item.prof.name + '</div>';
+    html += '<div class="lb-sub">' + item.wins + ' wygranych · ' + item.nbets + ' zakladow · ' + fmtM(item.prof.balance) + ' PLN</div></div>';
+    html += '<div class="lb-roi ' + (item.profit >= 0 ? 'pos' : 'neg') + '">' + (item.profit >= 0 ? '+' : '') + fmtM(item.profit) + '</div>';
+    html += '</div>';
+  });
+  el.innerHTML = html;
+}
+
+// ============================================================
+// OPERATOR PANEL
+// ============================================================
+function openOp() {
+  renderOpOddsInputs();
+  updateOpSelects();
+  updateOpPlayerSel();
+  document.getElementById('op-overlay').classList.add('open');
+  document.getElementById('op-panel').classList.add('open');
+}
+function closeOp() {
+  document.getElementById('op-overlay').classList.remove('open');
+  document.getElementById('op-panel').classList.remove('open');
+}
+document.getElementById('op-fab').addEventListener('click', openOp);
+document.getElementById('op-overlay').addEventListener('click', closeOp);
+document.getElementById('op-x').addEventListener('click', closeOp);
+
+function renderOpOddsInputs() {
+  var type = document.getElementById('op-type').value;
+  var customField = document.getElementById('custom-opts-field');
+  var container = document.getElementById('op-odds-inputs');
+  var labels = [];
+  if (type === 'yesno') { labels = ['Tak', 'Nie']; customField.style.display = 'none'; }
+  else if (type === '1x2') { labels = ['1', 'X', '2']; customField.style.display = 'none'; }
+  else {
+    customField.style.display = 'block';
+    var raw = document.getElementById('op-custom-opts').value || 'Opcja A,Opcja B';
+    labels = raw.split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+  }
+  var html = '';
+  labels.forEach(function(lbl, i) {
+    var def = i === 1 && type === '1x2' ? '3.50' : i === 2 && type === '1x2' ? '3.00' : '2.00';
+    html += '<div class="odd-row-item">';
+    html += '<span class="odd-row-lbl">' + lbl + '</span>';
+    html += '<input class="odd-row-in" id="odd-in-' + i + '" type="number" step="0.01" min="1.01" value="' + def + '">';
+    html += '</div>';
+  });
+  container.innerHTML = html;
+}
+
+document.getElementById('op-type').addEventListener('change', renderOpOddsInputs);
+document.getElementById('op-custom-opts') && document.getElementById('op-custom-opts').addEventListener('input', renderOpOddsInputs);
+
+document.getElementById('btn-add-event').addEventListener('click', function() {
+  var title = document.getElementById('op-title').value.trim();
+  if (!title) { toast('Podaj tytul!'); return; }
+  var desc = document.getElementById('op-desc').value.trim();
+  var type = document.getElementById('op-type').value;
+  var labels = [];
+  if (type === 'yesno') labels = ['Tak', 'Nie'];
+  else if (type === '1x2') labels = ['1', 'X', '2'];
+  else {
+    var raw = document.getElementById('op-custom-opts').value;
+    labels = raw.split(',').map(function(s){return s.trim();}).filter(Boolean);
+    if (labels.length < 2) { toast('Podaj co najmniej 2 opcje!'); return; }
+  }
+  var options = labels.map(function(lbl, i) {
+    var inp = document.getElementById('odd-in-' + i);
+    var odds = inp ? (parseFloat(inp.value) || 2.00) : 2.00;
+    return { label: lbl, odds: odds, _dir: '', _prevOdds: odds };
+  });
+  var ev = { id: S.nextEvId++, title: title, desc: desc, type: type, options: options, status: 'open', resolvedOption: null, _pool: options.map(function(){return 100;}), createdAt: Date.now() };
+  recalcOdds(ev);
+  S.events.push(ev);
+  lsSave();
+  renderEvents();
+  updateOpSelects();
+  toast('Dodano: ' + title);
+  document.getElementById('op-title').value = '';
+  document.getElementById('op-desc').value = '';
+});
+
+function updateOpSelects() {
+  var open = S.events.filter(function(e) { return e.status !== 'resolved' && e.status !== 'archived'; });
+  var resEl = document.getElementById('op-res-ev');
+  var statEl = document.getElementById('op-status-ev');
+  var makeOpts = function(arr, el) {
+    el.innerHTML = arr.length ? arr.map(function(e) { return '<option value="' + e.id + '">' + e.title.slice(0,38) + '</option>'; }).join('') : '<option value="">Brak</option>';
+  };
+  makeOpts(open, resEl);
+  makeOpts(open, statEl);
+  updateResOpts();
+}
+
+function updateResOpts() {
+  var evId = parseInt(document.getElementById('op-res-ev').value);
+  var ev = null;
+  for (var i = 0; i < S.events.length; i++) { if (S.events[i].id === evId) { ev = S.events[i]; break; } }
+  var sel = document.getElementById('op-res-opt');
+  sel.innerHTML = ev ? ev.options.map(function(o,i){return '<option value="'+i+'">'+o.label+'</option>';}).join('') : '<option>---</option>';
+}
+
+document.getElementById('op-res-ev').addEventListener('change', updateResOpts);
+
+document.getElementById('btn-resolve').addEventListener('click', function() {
+  var evId = parseInt(document.getElementById('op-res-ev').value);
+  var optIdx = parseInt(document.getElementById('op-res-opt').value);
+  var ev = null;
+  for (var i = 0; i < S.events.length; i++) { if (S.events[i].id === evId) { ev = S.events[i]; break; } }
+  if (!ev) { toast('Wybierz wydarzenie!'); return; }
+  ev.status = 'resolved';
+  ev.resolvedOption = optIdx;
+  var winLabel = ev.options[optIdx].label;
+  var totalPayout = 0;
+  S.bets.forEach(function(b) {
+    if (b.eventId !== evId || b.result !== 'pending') return;
+    if (b.optionIdx === optIdx) {
+      b.result = 'win';
+      b.payout = b.stake * b.odds;
+      totalPayout += b.payout;
+      var prof = null;
+      for (var j = 0; j < S.profiles.length; j++) { if (S.profiles[j].id === b.profileId) { prof = S.profiles[j]; break; } }
+      if (prof) prof.balance += b.payout;
+    } else {
+      b.result = 'loss';
+      b.payout = 0;
+    }
+  });
+  lsSave();
+  renderEvents();
+  updateOpSelects();
+  updateHdrProfile();
+  renderMyBets();
+  toast('Rozliczono! Wynik: ' + winLabel + ' · Wyplata: ' + fmtM(totalPayout) + ' PLN');
+});
+
+document.getElementById('btn-set-live').addEventListener('click', function() {
+  var evId = parseInt(document.getElementById('op-status-ev').value);
+  for (var i = 0; i < S.events.length; i++) { if (S.events[i].id === evId) { S.events[i].status = 'live'; break; } }
+  lsSave(); renderEvents(); toast('Status: LIVE');
+});
+document.getElementById('btn-set-open').addEventListener('click', function() {
+  var evId = parseInt(document.getElementById('op-status-ev').value);
+  for (var i = 0; i < S.events.length; i++) { if (S.events[i].id === evId) { S.events[i].status = 'open'; break; } }
+  lsSave(); renderEvents(); toast('Status: Otwarte');
+});
+
+function updateOpPlayerSel() {
+  var sel = document.getElementById('op-player-sel');
+  sel.innerHTML = S.profiles.length ? S.profiles.map(function(p){return '<option value="'+p.id+'">'+p.name+' -- '+fmtM(p.balance)+' PLN</option>';}).join('') : '<option value="">Brak graczy</option>';
+}
+
+document.getElementById('btn-set-bal').addEventListener('click', function() {
+  var id = parseInt(document.getElementById('op-player-sel').value);
+  var newBal = parseFloat(document.getElementById('op-player-bal').value);
+  var prof = null;
+  for (var i = 0; i < S.profiles.length; i++) { if (S.profiles[i].id === id) { prof = S.profiles[i]; break; } }
+  if (!prof) { toast('Wybierz gracza!'); return; }
+  if (isNaN(newBal)) { toast('Podaj kwote!'); return; }
+  prof.balance = newBal;
+  lsSave(); updateHdrProfile(); updateOpPlayerSel();
+  toast('Bilans ' + prof.name + ': ' + fmtM(newBal) + ' PLN');
+});
+
+document.getElementById('btn-del-ev').addEventListener('click', function() {
+  var evId = parseInt(document.getElementById('op-res-ev').value);
+  var ev = null;
+  for (var i = 0; i < S.events.length; i++) { if (S.events[i].id === evId) { ev = S.events[i]; break; } }
+  if (!ev) { toast('Wybierz wydarzenie!'); return; }
+  S.bets.forEach(function(b) {
+    if (b.eventId === evId && b.result === 'pending') {
+      for (var j = 0; j < S.profiles.length; j++) {
+        if (S.profiles[j].id === b.profileId) { S.profiles[j].balance += b.stake; break; }
+      }
+      b.result = 'refund';
+    }
+  });
+  S.events = S.events.filter(function(e) { return e.id !== evId; });
+  lsSave(); renderEvents(); updateOpSelects(); updateHdrProfile();
+  toast('Usunieto wydarzenie, zwroty przelane');
+});
+
+// ============================================================
+// INIT
+// ============================================================
+lsLoad();
+renderOpOddsInputs();
+updateOpSelects();
+updateOpPlayerSel();
+updateHdrProfile();
+renderEvents();
+updateBsFab();
+setInterval(botTick, 3000);
+setInterval(function() {
+  renderEvents();
+  if (betslip.length) renderBetslip();
+}, 3500);
+setInterval(lsSave, 12000);
+</script>
+</body>
+</html>
